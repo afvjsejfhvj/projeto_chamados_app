@@ -4,61 +4,59 @@ import { TextInput } from 'react-native-web';
 
 export default function Login({navigate}) {
 
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
 
   const findUsers = async () => {
-    const response = await fetch('http://localhost:3000/users')
+    const response = await fetch('http://localhost:3000/usuario')
     const data = await response.json()
     console.log(data)
   }
 
   const login = async () => {
-    const response = await fetch('http://localhost:3000/login', {
+    const response = await fetch('http://localhost:3000/usuario', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type':'application/json'
       },
       body: JSON.stringify(
-        { email, password }
+        { name, email }
       )
     })
     const data = await response.json()
-    
     if(data.ok){
-        navigate('home')
+      navigate('Tarefa')
     }else{
-        alert(data.message)
+      alert("usuario ou senha incorretos ou vazio")
     }
     console.log(data)
+    
   }
+
+  
 
   return (
     <View style={styles.container}>
       <Text>Login</Text>
+      
+      <TextInput
+        value={name}
+        placeholder='Nome'
+        onChangeText={setName}
+      >
+      </TextInput>
       <TextInput
         value={email}
         placeholder='Email'
         onChangeText={setEmail}
       >
       </TextInput>
-      <TextInput
-        value={password}
-        placeholder='Senha'
-        onChangeText={setPassword}
-        //secureTextEntry={true}
-      >
-      </TextInput>
-
-      <TouchableOpacity onPress={login}>
-        <Text>Entrar</Text>
-      </TouchableOpacity>
 
       <TouchableOpacity onPress={findUsers}>
         <Text>Buscar Usuarios</Text>
       </TouchableOpacity>
       
-      <TouchableOpacity onPress={()=> navigate('register')}>
+      <TouchableOpacity onPress={login}>
         <Text>Cadastrar-se</Text>
       </TouchableOpacity>
     </View>

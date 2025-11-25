@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { TextInput } from 'react-native-web';
+import { TextInput } from 'react-native';
 import Login from './pages/Login';
-import Register from './pages/Register';
+import Tarefa from './pages/Tarefa';
 import Home from './pages/Home';
 
 export default function App() {
@@ -11,16 +11,16 @@ export default function App() {
 
   const viewPage = () => {
     switch (navigation) {
-      case '':
+      case '': 
+        return <Home navigate={setNavigation}></Home>
+      case 'Login':
         return <Login navigate={setNavigation}></Login>
         break;
-      case 'register':
-        return <Register navigate={setNavigation}></Register>
-        break;
-        case 'home':
-        return <Home navigate={setNavigation}></Home>
+      case 'Tarefa':
+        return <Tarefa navigate={setNavigation}></Tarefa>
         break;
       default:
+        
         break;
     }
   }

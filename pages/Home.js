@@ -4,15 +4,9 @@ import { TouchableOpacity, View, Text } from "react-native";
 export default function Home({navigate}) {
     return (
         <View>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={()=> navigate('Login')}> 
                 <Text>
-                    Usuarios
-                </Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity>
-                <Text>
-                    Chamados
+                    Login
                 </Text>
             </TouchableOpacity>
         </View>
