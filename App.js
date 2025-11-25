@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { TextInput } from 'react-native';
 import Login from './pages/Login';
 import Tarefa from './pages/Tarefa';
 import Home from './pages/Home';
@@ -24,7 +23,6 @@ export default function App() {
         break;
     }
   }
-
 
   return (
     <View style={styles.container}>
